@@ -64,6 +64,17 @@ All prices are hypotheses to test in the first ten buyer conversations. Suggeste
 
 ## 4. Go-to-market
 
+### 4.0 What Jeremy said on 2026-12-03
+
+Do not sell yet. He will not buy from an unknown student, and he said a reputable backer is how a health center says yes. The near-term motion is:
+
+- A free clinician preview. Staff try practice cases. No student medication lists go into a live system before the advisor signs, the gold-set gate passes, and counsel has read the FDA and privacy posture.
+- Emails to Triangle campuses only after he has seen the draft. Start with a known NC State contact. Ask him whether a community health center in the Sandai network is a better first trial.
+- A one-page site (what it is, how it works, privacy, who is behind it, a way to write) and a five-slide deck. He also said "a website and an app" and "accessibility," and did not say whether he meant disability access or that people can find it. The demo is already responsive web. Ask before building a second product.
+- He said the product is worth the money because it prevents deaths. That sentence is his reaction. It is not a claim the deck or a school email can carry. The harms that can be said are contraceptive failure from an interaction, and pregnancy exposure to a drug that can cause birth defects.
+
+The steps are in [../pitch/post-meeting-jeremy.md](../pitch/post-meeting-jeremy.md). Section 4.1 below stays the later campus motion, after a letter of intent exists.
+
 ### 4.1 Campus wedge (2027–2028)
 - Pick the pilot where there is already a contact (the hackathon team's NC State and Raleigh clinic links are the obvious starting point; confirm who still has the relationship).
 - Sell to the problem owner: the nurse practitioner or pharmacist who answers interaction questions today, then let her bring the director.
@@ -131,12 +142,12 @@ Defensibility, honestly: the curated tables are reproducible by a competent team
 
 | Stage | When | Amount (est.) | Source | Spend | Milestone that unlocks the next |
 |---|---|---|---|---|---|
-| Sandai commitment (pre-seed) | Nov 2026 – Jul 2027 | $300k–600k cash and in-kind (engineering time, legal, cloud credits) | Sandai; possibly NIH SBIR Phase I (~$300k; NICHD or AHRQ; eligibility depends on entity structure) | Clinical advisor stipend, regulatory and privacy counsel, 1 contract engineer, pharmacist labeling, hosting | Gate 1 (gold set scored) and Gate 2 (security review, pilot agreed) |
+| Sandai, as offered 2026-12-03 | Now, until the 80/20 is written | Not a wire. Credibility, introductions, and help reaching funding. Whether that includes marketing, grant writing, or development is unanswered. The earlier $300k–600k range is a hypothesis, not what he agreed | Sandai, if he confirms it | Advisor, counsel, the deck, the trial | A written 80/20: what the 20 percent covers, and who owns the IP before there is a company |
 | Pilot bridge | Aug 2027 – Jan 2028 | $200k–400k | Sandai, women's-health foundation grant, angel | Pilot ops, security, analytics | Gate 3 (pilot written up, paid conversion or second campus) |
 | Seed | Q1–Q2 2028 | $2M–3.5M for 18–24 months | Health-tech seed funds, Sandai pro-rata | 2 engineers, clinical lead (pharmacist), part-time sales/partnerships, counsel, data license, 5–10 campuses, telehealth API beta | Gate 4 (recurring revenue, accuracy held, privacy and FDA path confirmed) |
 | Series A | 2029 | $8M–15M | Health-tech growth funds, strategic (pharmacy or EHR vendor) | Sales team, platform API, second module, payer pilots | Gate 5 (external partner on API, second module shipped) |
 
-All amounts are estimates; set them with Sandai's CEO once the relationship structure is decided (see open decisions in [00-plan-index.md](./00-plan-index.md)).
+All amounts are estimates. The 80/20 he offered is not a closed term. SBIR and STTR were reauthorized through September 30, 2031 (Public Law 119-83). NSF Phase I is up to $305,000 and pays for research, not marketing. The next full-proposal dates are March 4, July 7, and November 3, 2027, and a Project Pitch plus an invitation come first. Gates and Buffett are not applications to write before a pilot has results. Sources and the limits are in [../pitch/post-meeting-jeremy.md](../pitch/post-meeting-jeremy.md).
 
 ## 9. Timeline: from the first Sandai conversation to platform
 
@@ -146,7 +157,7 @@ Aligned to the roadmap's six phases and five gates. "Owner" uses roles until peo
 
 | # | Step | When | Goal | Owner | Exit criteria | What could kill it |
 |---|---|---|---|---|---|---|
-| 0.1 | First conversation with Sandai CEO | Nov 2026 | Agreement in principle to back DownUnder; decide structure (spinout, internal venture, sponsored project) and IP | Gavin | CEO says yes to a defined next step: a 4-week scoping sprint with named resources; IP position stated | CEO sees it as a side project; unclear IP; Gavin asks for too much or nothing (see [05-pitch-and-influence-playbook.md](./05-pitch-and-influence-playbook.md)) |
+| 0.1 | First conversation with Sandai CEO | 2026-12-03, done | He likes the product. He will not buy yet and he will not have a school buy from an unknown student. Next step is a free trial, a blurb he can forward, a five-slide deck, and a written correction of the 80/20 | Gavin | Blurb and deck sent for his review; 80/20 answered in writing | He does not correct the 80/20; outreach goes out before he sees it |
 | 0.2 | Scoping sprint | Nov–Dec 2026 | Repo hygiene; remove retired call; fail-safe vocabulary; first rules table; honest demo | Eng | Demo runs end to end without 500s; 12+ rules rows; `insufficient_information` on any failure | Time; scope creep into features |
 | 0.3 | Entity and IP decision | Dec 2026 | Legal form that allows grants and investment | CEO, Gavin, Counsel | Entity formed or decision documented; invention-assignment status clear | Employment agreement conflicts; SBIR eligibility blocked by ownership |
 | 0.4 | Recruit clinical advisor | Nov 2026 – Jan 2027 | Pharmacist or campus NP with contraception expertise, paid stipend plus small equity | Gavin | Signed advisor agreement; labeling schema approved | No network; unpaid ask; advisor wants employment |
@@ -224,3 +235,4 @@ Menopause and preventive-care modules; employer, health-plan, telehealth buyers;
 ## Progress log
 
 - 2026-11-07: Initial draft.
+- 2026-12-03: Near-term motion is a free clinician preview, not a sale. 80/20 left open. SBIR dates added.

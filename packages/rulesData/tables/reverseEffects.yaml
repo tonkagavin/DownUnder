@@ -18,3 +18,16 @@ reverseEffects:
     evidence:
       - { type: guideline, source: FSRH_CEU_DI_2022, section: "Lamotrigine" }
       - { type: label, source: FDA_lamotrigine, section: drugInteractions }
+  - id: reverse.sertraline.chc
+    rxcui: "36437"
+    name: sertraline
+    affectedMethodCategories: [chcPill, chcPatch, chcRing]
+    direction: medReducesMethodEfficacy
+    mechanism: pharmacodynamic
+    severity: noneKnownInSources
+    why: "Studies of SSRIs taken with hormonal contraception did not show the combined pill working less well. Sertraline itself was not one of the drugs in those studies. That is not the same as safe."
+    whatToDo: "Keep using your method as directed. Ask a pharmacist if your bleeding or mood changes."
+    durationNote: null
+    alternativesNote: null
+    evidence:
+      - { type: guideline, source: BerryBibee_2016_Contraception, section: "SSRIs and hormonal contraception" }

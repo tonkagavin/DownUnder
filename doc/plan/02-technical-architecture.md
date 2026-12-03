@@ -4,6 +4,16 @@ Part of the DownUnder plan. Index: [00-plan-index.md](./00-plan-index.md). What 
 
 Design goals, in priority order: (1) never emit a false "no interaction"; (2) every verdict is traceable to a versioned source; (3) a part-time team of one to three people can ship and maintain it; (4) a campus privacy office can approve it; (5) it can become an API without a rewrite.
 
+## 0. What is running (2026-12-03)
+
+The campus demo is this layout. Sections below are the production target. Where they still say "replace Express" or "add a Python service," that is the target, not a description of a shell that is still in the repo.
+
+- `apps/api` — Fastify, Drizzle, Zod. The database is PGlite. Set `DOWNUNDER_DB` to a fresh directory. The default folder `apps/api/data/downunder` can abort on startup.
+- `apps/mobile` — Expo Router. The demo is the web build. A phone frame and the screen color `#e9bece` are presentation for that demo, not the production shell.
+- `packages/rules` and `packages/rulesData` — the check is YAML tables evaluated in TypeScript. Inducers, the lamotrigine reverse effect, a sertraline none-known row, and a MEC subset are live.
+- Label text is cached. A button on the director screen runs extraction on the cached rifampin label inside the API. Extraction can add "possible." It cannot override a guideline, and it is not sent a chart. A separate Python service is not running.
+- Postgres, accounts, tenancy, and a hosted pilot are still ahead. The diagram of this demo is [../systemArchitecture.md](../systemArchitecture.md).
+
 ## 1. Backend language and framework
 
 ### 1.1 Recommendation
@@ -332,3 +342,4 @@ Steps 0–3 are a few evenings of work and produce the first honest demo. Steps 
 ## Progress log
 
 - 2026-11-07: Initial draft.
+- 2026-12-03: §0 added for the running Fastify, PGlite, and Expo web demo. Later sections remain the production target.

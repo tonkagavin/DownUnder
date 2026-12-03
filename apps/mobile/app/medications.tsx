@@ -40,8 +40,12 @@ export default function Medications() {
             </View>
             <Pressable
               onPress={async () => {
-                await api.removeMedication(med.id);
-                await refreshProfile();
+                try {
+                  await api.removeMedication(med.id);
+                  await refreshProfile();
+                } catch {
+                  // Leave the row. A failed remove is not a broken screen.
+                }
               }}
               accessibilityRole="button"
               accessibilityLabel={`Remove ${med.displayName}`}

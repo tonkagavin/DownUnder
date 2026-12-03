@@ -7,6 +7,8 @@ export type Role = 'patient' | 'clinician' | 'admin';
 type Session = {
   role: Role;
   setRole: (role: Role) => void;
+  serviceDown: boolean;
+  retryService: () => Promise<void>;
   api: ApiClient;
   profile: Profile | null;
   setProfile: (profile: Profile | null) => void;
@@ -25,6 +27,7 @@ const DEMO_USER_ID = 'demo-maya';
 
 export const SessionProvider = ({ children }: { children: React.ReactNode }) => {
   const [role, setRole] = useState<Role>('patient');
+  const [serviceDown, setServiceDown] = useState(false);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [lastCheck, setLastCheck] = useState<CheckResult | null>(null);
   const [methods, setMethods] = useState<MethodCard[]>([]);
@@ -41,17 +44,30 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
     setConsents(data.consents);
   }, [api]);
 
-  useEffect(() => {
-    refreshProfile().catch(() => undefined);
-    refreshConsent().catch(() => undefined);
-    api.methods().then((data) => setMethods(data.methods)).catch(() => setMethods([]));
+  const retryService = useCallback(async () => {
+    try {
+      await api.health();
+      await refreshProfile();
+      await refreshConsent();
+      const data = await api.methods();
+      setMethods(data.methods);
+      setServiceDown(false);
+    } catch {
+      setServiceDown(true);
+    }
   }, [api, refreshConsent, refreshProfile]);
+
+  useEffect(() => {
+    retryService().catch(() => undefined);
+  }, [retryService]);
 
   return (
     <SessionContext.Provider
       value={{
         role,
         setRole,
+        serviceDown,
+        retryService,
         api,
         profile,
         setProfile,

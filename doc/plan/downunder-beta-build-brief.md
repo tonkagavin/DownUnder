@@ -3,9 +3,11 @@ cursor:
   subagentId: "bc-419282fc-79de-5afa-acaf-05b4ebaa2eee"
 ---
 
-# DownUnder beta build brief (handoff to the repo-attached agent)
+# DownUnder beta build brief (historical)
 
-Written 2026-11-07 for the worker that will have `https://github.com/tonkagavin/DownUnder.git` checked out. The planning worker that wrote this had no repo access. Read the plan first; do not re-derive it.
+Written 2026-11-07, before this repo was the demo. The campus demo followed the defaults below: PGlite, extraction on a cached label, and a clinician review that records a decision. Do not follow the store paths in the read order. The current docs are in this `doc/plan/` folder. What the demo does is [01-product-definition.md](./01-product-definition.md) §2. What is running is [02-technical-architecture.md](./02-technical-architecture.md) §0.
+
+The rest of this file is the handoff as it was written, when the planning worker had no repo access.
 
 ## Read in this order
 

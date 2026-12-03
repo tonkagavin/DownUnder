@@ -16,11 +16,11 @@ export default function ClinicWorklist() {
 
   return (
     <Screen wide>
-      <Eyebrow>Campus pilot · Phase 1–2</Eyebrow>
-      <Title>Clinician worklist</Title>
+      <Eyebrow>Student health · nurse practitioner</Eyebrow>
+      <Title>Dr. Reyes</Title>
       <Body>
-        This is Dr. Reyes’s view. Students never see this. In a real campus it would sit behind SSO. Use the Campus demo
-        switcher to come here.
+        Maya shared one check. Open it, read the passage, and record that you advised her. Students never see this list.
+        A check she did not share does not appear.
       </Body>
       {items.map((item) => (
         <Pressable key={item.checkId} onPress={() => router.push(`/clinic/${item.checkId}`)}>
@@ -28,12 +28,15 @@ export default function ClinicWorklist() {
             <OutcomeChip outcome={item.overall as Outcome} />
             <Body>{item.why}</Body>
             <Muted>
-              {item.searchedName ?? 'whole list'} · {item.reviewed ? 'reviewed' : 'awaiting review'}
+              {item.searchedName ?? 'whole list'} · {item.reviewed ? 'reviewed' : 'awaiting your review'}
             </Muted>
           </View>
         </Pressable>
       ))}
       {items.length === 0 ? <Muted>No checks yet. Run one from Maya’s patient home.</Muted> : null}
+      <Pressable onPress={() => router.push('/planned')} accessibilityRole="button" accessibilityLabel="What comes after day one">
+        <Muted>What comes after day one</Muted>
+      </Pressable>
     </Screen>
   );
 }

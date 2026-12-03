@@ -7,7 +7,7 @@ import { NOT_MEDICAL_ADVICE } from '@downunder/types';
 // never "the pink button" (icon + label + distinct color, WCAG 2.2 AA).
 export const tokens = {
   color: {
-    bg: '#FBF3F6',
+    bg: '#e9bece',
     surface: '#FFFFFF',
     surfaceMuted: '#F8E4EB',
     ink: '#3A2432',

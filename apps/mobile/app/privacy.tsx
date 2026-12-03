@@ -30,34 +30,49 @@ export default function Privacy() {
   const saveConsent = async (nextAnalytics: boolean, nextShare: boolean) => {
     setAnalytics(nextAnalytics);
     setClinicShare(nextShare);
-    await api.putConsent({
-      analytics: nextAnalytics,
-      clinicShare: nextShare,
-      mode: consents?.mode === 'saved' ? 'saved' : 'guest'
-    });
-    await refreshConsent();
+    try {
+      await api.putConsent({
+        analytics: nextAnalytics,
+        clinicShare: nextShare,
+        mode: consents?.mode === 'saved' ? 'saved' : 'guest'
+      });
+      await refreshConsent();
+      setMessage('Saved. Analytics and clinic sharing stay off unless she turns them on.');
+    } catch {
+      setMessage('The choice is on this screen. The service did not store it.');
+    }
   };
 
   const exportData = async () => {
-    const data = await api.exportPrivacy();
-    setExported(data.export);
-    if (typeof document !== 'undefined') {
-      const blob = new Blob([JSON.stringify(data.export, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'downunder-export.json';
-      link.click();
-      URL.revokeObjectURL(url);
+    try {
+      const data = await api.exportPrivacy();
+      setExported(data.export);
+      setMessage(`Exported ${data.export.checks.length} check(s).`);
+      if (typeof document !== 'undefined') {
+        const blob = new Blob([JSON.stringify(data.export, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'downunder-export.json';
+        link.click();
+        URL.revokeObjectURL(url);
+      }
+    } catch {
+      setMessage('The export did not download. Nothing was sent off this device.');
     }
   };
 
   const deleteAll = async () => {
-    const result = await api.deleteProfile();
-    await refreshProfile();
-    setConfirmDelete(false);
-    setMessage(result.message);
-    setLog([]);
+    try {
+      const result = await api.deleteProfile();
+      await refreshProfile();
+      setConfirmDelete(false);
+      setMessage(result.message);
+      setLog([]);
+    } catch {
+      setConfirmDelete(false);
+      setMessage('Nothing was deleted. The service did not answer.');
+    }
   };
 
   return (

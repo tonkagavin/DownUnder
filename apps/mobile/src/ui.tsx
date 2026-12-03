@@ -3,6 +3,7 @@ import { disclaimers, methodVisual, tokens } from '@downunder/ui';
 import { usePathname, useRouter } from 'expo-router';
 import React, { useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { textScale, useDisplay, type Contrast, type Motion, type TextSize } from './display';
 import { useSession } from './session';
 
 export const Screen = ({
@@ -18,22 +19,50 @@ export const Screen = ({
     <ScrollView contentContainerStyle={[styles.screen, tabs && styles.screenTabs]} accessibilityRole="scrollbar">
       <View style={[styles.frame, wide && styles.frameWide]}>{children}</View>
     </ScrollView>
-    {tabs ? <TabBar /> : null}
+    {tabs ? (
+      <View style={styles.tabDock} pointerEvents="box-none">
+        <TabBar />
+      </View>
+    ) : null}
   </View>
 );
 
-export const Title = ({ children }: { children: ReactNode }) => (
-  <Text style={styles.title} accessibilityRole="header">
-    {children}
-  </Text>
-);
+const useReadable = () => {
+  const { text, contrast } = useDisplay();
+  const scale = textScale(text);
+  return {
+    scale,
+    ink: contrast === 'higher' ? '#1A1014' : tokens.color.ink,
+    muted: contrast === 'higher' ? '#2C1822' : tokens.color.muted,
+    line: contrast === 'higher' ? '#6B3A58' : tokens.color.line
+  };
+};
 
-export const Body = ({ children }: { children: ReactNode }) => <Text style={styles.body}>{children}</Text>;
-export const Muted = ({ children }: { children: ReactNode }) => <Text style={styles.muted}>{children}</Text>;
-export const Card = ({ children }: { children: ReactNode }) => <View style={styles.card}>{children}</View>;
-export const SectionLabel = ({ children }: { children: ReactNode }) => (
-  <Text style={styles.sectionLabel}>{children}</Text>
-);
+export const Title = ({ children }: { children: ReactNode }) => {
+  const { scale, ink } = useReadable();
+  return (
+    <Text style={[styles.title, { fontSize: Math.round(tokens.type.display * scale), color: ink }]} accessibilityRole="header">
+      {children}
+    </Text>
+  );
+};
+
+export const Body = ({ children }: { children: ReactNode }) => {
+  const { scale, ink } = useReadable();
+  return <Text style={[styles.body, { fontSize: Math.round(tokens.type.body * scale), color: ink }]}>{children}</Text>;
+};
+export const Muted = ({ children }: { children: ReactNode }) => {
+  const { scale, muted } = useReadable();
+  return <Text style={[styles.muted, { fontSize: Math.round(tokens.type.small * scale), color: muted }]}>{children}</Text>;
+};
+export const Card = ({ children }: { children: ReactNode }) => {
+  const { line } = useReadable();
+  return <View style={[styles.card, { borderColor: line }]}>{children}</View>;
+};
+export const SectionLabel = ({ children }: { children: ReactNode }) => {
+  const { scale } = useReadable();
+  return <Text style={[styles.sectionLabel, { fontSize: Math.round(13 * scale) }]}>{children}</Text>;
+};
 
 export const Eyebrow = ({ children }: { children: ReactNode }) => (
   <View style={styles.eyebrowWrap}>
@@ -46,7 +75,7 @@ export const BrandMark = ({ compact = false }: { compact?: boolean }) => (
     <View style={[styles.mark, compact && styles.markCompact]}>
       <Text style={styles.markText}>DU</Text>
     </View>
-    {compact ? <Text style={styles.brandName}>DownUnder</Text> : null}
+    <Text style={styles.brandName}>DownUnder</Text>
   </View>
 );
 
@@ -56,23 +85,30 @@ export const PrimaryButton = ({
   disabled
 }: {
   label: string;
-  onPress: () => void;
+  onPress: () => void | Promise<void>;
   disabled?: boolean;
-}) => (
-  <Pressable
-    onPress={onPress}
-    disabled={disabled}
-    accessibilityRole="button"
-    accessibilityLabel={label}
-    style={({ pressed }) => [styles.primary, disabled && styles.disabled, pressed && styles.pressed]}
-  >
-    <Text style={styles.primaryLabel}>{label}</Text>
-  </Pressable>
-);
+}) => {
+  const { motion } = useDisplay();
+  return (
+    <Pressable
+      onPress={() => {
+        Promise.resolve(onPress()).catch(() => undefined);
+      }}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      style={({ pressed }) => [styles.primary, disabled && styles.disabled, pressed && motion === 'full' && styles.pressed]}
+    >
+      <PrimaryLabel label={label} />
+    </Pressable>
+  );
+};
 
-export const SecondaryButton = ({ label, onPress, disabled }: { label: string; onPress: () => void; disabled?: boolean }) => (
+export const SecondaryButton = ({ label, onPress, disabled }: { label: string; onPress: () => void | Promise<void>; disabled?: boolean }) => (
   <Pressable
-    onPress={onPress}
+    onPress={() => {
+      Promise.resolve(onPress()).catch(() => undefined);
+    }}
     disabled={disabled}
     accessibilityRole="button"
     accessibilityLabel={label}
@@ -82,8 +118,15 @@ export const SecondaryButton = ({ label, onPress, disabled }: { label: string; o
   </Pressable>
 );
 
-export const TextButton = ({ label, onPress }: { label: string; onPress: () => void }) => (
-  <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} style={styles.textButton}>
+export const TextButton = ({ label, onPress }: { label: string; onPress: () => void | Promise<void> }) => (
+  <Pressable
+    onPress={() => {
+      Promise.resolve(onPress()).catch(() => undefined);
+    }}
+    accessibilityRole="button"
+    accessibilityLabel={label}
+    style={styles.textButton}
+  >
     <Text style={styles.textButtonLabel}>{label}</Text>
   </Pressable>
 );
@@ -94,7 +137,7 @@ export const OutcomeChip = ({ outcome }: { outcome: Outcome }) => {
   const token = tokens.color.outcome[outcome];
   return (
     <View style={[styles.chip, { backgroundColor: token.bg }]} accessibilityLabel={token.label}>
-      <Text style={[styles.chipIcon, { color: token.ink }]}>{token.icon}</Text>
+      <Text style={[styles.chipIcon, { color: token.ink, borderColor: token.ink }]}>{token.icon}</Text>
       <Text style={[styles.chipLabel, { color: token.ink }]}>{token.label}</Text>
     </View>
   );
@@ -212,6 +255,79 @@ const TabGlyph = ({ name, color }: { name: 'home' | 'check' | 'profile' | 'ask';
   );
 };
 
+const PrimaryLabel = ({ label }: { label: string }) => {
+  const { scale } = useReadable();
+  return <Text style={[styles.primaryLabel, { fontSize: Math.round(16 * scale) }]}>{label}</Text>;
+};
+
+export const ServiceNotice = () => {
+  const { serviceDown, retryService } = useSession();
+  if (!serviceDown) return null;
+  return (
+    <View accessibilityLiveRegion="polite" style={styles.serviceBanner}>
+      <Text style={styles.serviceText}>
+        The check service is not running. That does not mean a combination is fine. Start the API, then try again.
+      </Text>
+      <Pressable onPress={() => retryService().catch(() => undefined)} accessibilityRole="button" accessibilityLabel="Try the check service again">
+        <Text style={styles.serviceAction}>Try again</Text>
+      </Pressable>
+    </View>
+  );
+};
+
+const Choice = ({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) => (
+  <Pressable
+    onPress={onPress}
+    accessibilityRole="button"
+    accessibilityState={{ selected }}
+    style={{
+      minHeight: 36,
+      paddingHorizontal: 10,
+      borderRadius: 999,
+      justifyContent: 'center',
+      backgroundColor: selected ? tokens.color.secondary : tokens.color.surfaceMuted
+    }}
+  >
+    <Text style={{ color: selected ? tokens.color.onAccent : tokens.color.secondary, fontSize: 12, fontWeight: '700' }}>{label}</Text>
+  </Pressable>
+);
+
+export const DisplayControls = () => {
+  const { text, contrast, motion, setText, setContrast, setMotion } = useDisplay();
+  const [open, setOpen] = useState(false);
+  return (
+    <View style={{ gap: 8, paddingHorizontal: 16, paddingBottom: 8, backgroundColor: tokens.color.bg }}>
+      <Pressable onPress={() => setOpen(!open)} accessibilityRole="button" accessibilityLabel="Display settings" style={{ alignSelf: 'flex-end' }}>
+        <Text style={{ color: tokens.color.secondary, fontWeight: '600', fontSize: 13, textDecorationLine: 'underline' }}>
+          {open ? 'Hide display' : 'Display'}
+        </Text>
+      </Pressable>
+      {open ? (
+        <View style={{ gap: 8 }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+            <Text style={{ color: tokens.color.muted, fontSize: 12, fontWeight: '700' }}>Text</Text>
+            {(['default', 'larger', 'largest'] as TextSize[]).map((item) => (
+              <Choice key={item} label={item} selected={text === item} onPress={() => setText(item)} />
+            ))}
+          </View>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+            <Text style={{ color: tokens.color.muted, fontSize: 12, fontWeight: '700' }}>Contrast</Text>
+            {(['standard', 'higher'] as Contrast[]).map((item) => (
+              <Choice key={item} label={item} selected={contrast === item} onPress={() => setContrast(item)} />
+            ))}
+          </View>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+            <Text style={{ color: tokens.color.muted, fontSize: 12, fontWeight: '700' }}>Motion</Text>
+            {(['full', 'reduced'] as Motion[]).map((item) => (
+              <Choice key={item} label={item} selected={motion === item} onPress={() => setMotion(item)} />
+            ))}
+          </View>
+        </View>
+      ) : null}
+    </View>
+  );
+};
+
 export const TabBar = () => {
   const pathname = usePathname();
   const router = useRouter();
@@ -227,7 +343,7 @@ export const TabBar = () => {
     <View style={styles.tabBar} accessibilityRole="tablist">
       {tabs.map((tab) => {
         const active = pathname === tab.href || pathname.startsWith(`${tab.href}/`);
-        const color = active ? tokens.color.accentDeep : tokens.color.muted;
+        const color = active ? tokens.color.accent : '#987381';
         return (
           <Pressable
             key={tab.href}
@@ -293,37 +409,56 @@ export const BodyEffects = ({
   );
 };
 
+const Chevron = () => <Text style={{ color: tokens.color.muted, fontSize: 18, fontWeight: '600' }}>›</Text>;
+
 export const MoreLinks = () => {
   const router = useRouter();
+  const links = [
+    { label: 'Privacy center', href: '/privacy' },
+    { label: 'How DownUnder decides', href: '/how' },
+    { label: 'Find a pharmacist', href: '/help' }
+  ];
   return (
-    <View style={styles.more}>
-      <TextButton label="Privacy center" onPress={() => router.push('/privacy')} />
-      <TextButton label="How DownUnder decides" onPress={() => router.push('/how')} />
-      <TextButton label="Find a pharmacist" onPress={() => router.push('/help')} />
+    <View>
+      {links.map((link) => (
+        <Pressable
+          key={link.href}
+          onPress={() => router.push(link.href)}
+          accessibilityRole="button"
+          accessibilityLabel={link.label}
+          style={styles.linkRow}
+        >
+          <Text style={styles.linkLabel}>{link.label}</Text>
+          <Chevron />
+        </Pressable>
+      ))}
     </View>
   );
 };
+
+const font = 'DM Sans';
 
 const styles = StyleSheet.create({
   shell: { flex: 1, backgroundColor: tokens.color.bg },
   screen: { flexGrow: 1, backgroundColor: tokens.color.bg, padding: 20 },
   screenTabs: { paddingBottom: 88 },
-  frame: { width: '100%', maxWidth: 430, alignSelf: 'center', gap: 16, paddingBottom: 24 },
+  frame: { width: '100%', maxWidth: 430, alignSelf: 'center', gap: 24, paddingBottom: 24 },
   frameWide: { maxWidth: 720 },
   title: {
-    fontSize: tokens.type.display,
+    fontFamily: font,
+    fontSize: 36,
     color: tokens.color.ink,
     fontWeight: '700',
-    letterSpacing: -0.5,
-    lineHeight: 36
+    letterSpacing: -1.2,
+    lineHeight: 38
   },
-  body: { fontSize: tokens.type.body, color: tokens.color.ink, lineHeight: 24 },
-  muted: { fontSize: tokens.type.small, color: tokens.color.muted, lineHeight: 21 },
+  body: { fontFamily: font, fontSize: tokens.type.body, color: tokens.color.ink, lineHeight: 24 },
+  muted: { fontFamily: font, fontSize: tokens.type.small, color: tokens.color.muted, lineHeight: 21 },
   sectionLabel: {
-    fontSize: 13,
+    fontSize: 11,
     fontWeight: '700',
-    color: tokens.color.secondary,
-    letterSpacing: 0.3,
+    color: tokens.color.muted,
+    letterSpacing: 1.3,
     textTransform: 'uppercase'
   },
   card: {
@@ -334,26 +469,20 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: tokens.color.line
   },
-  eyebrowWrap: {
-    alignSelf: 'flex-start',
-    backgroundColor: tokens.color.surfaceMuted,
-    borderRadius: tokens.radius.pill,
-    paddingHorizontal: 12,
-    paddingVertical: 6
-  },
-  eyebrow: { color: tokens.color.secondary, fontSize: 13, fontWeight: '600' },
+  eyebrowWrap: { alignSelf: 'flex-start' },
+  eyebrow: { color: tokens.color.muted, fontSize: 11, fontWeight: '700', letterSpacing: 1.3, textTransform: 'uppercase' },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   mark: {
-    width: 56,
-    height: 56,
-    borderRadius: 18,
+    width: 34,
+    height: 34,
+    borderRadius: 10,
     backgroundColor: tokens.color.accent,
     alignItems: 'center',
     justifyContent: 'center'
   },
-  markCompact: { width: 32, height: 32, borderRadius: 10 },
-  markText: { color: tokens.color.onAccent, fontWeight: '800', fontSize: 16, letterSpacing: 0.4 },
-  brandName: { fontSize: 16, fontWeight: '700', color: tokens.color.ink },
+  markCompact: { width: 34, height: 34, borderRadius: 10 },
+  markText: { color: tokens.color.onAccent, fontWeight: '700', fontSize: 11, letterSpacing: 0.2 },
+  brandName: { fontSize: 17, fontWeight: '700', color: tokens.color.ink, letterSpacing: -0.3 },
   primary: {
     minHeight: tokens.target,
     backgroundColor: tokens.color.accent,
@@ -362,7 +491,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 16
   },
-  primaryLabel: { color: tokens.color.onAccent, fontSize: 16, fontWeight: '700' },
+  primaryLabel: { color: tokens.color.onAccent, fontSize: 15, fontWeight: '700' },
   secondary: {
     minHeight: tokens.target,
     borderRadius: tokens.radius.pill,
@@ -373,38 +502,78 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     backgroundColor: tokens.color.surface
   },
-  secondaryLabel: { color: tokens.color.secondary, fontSize: 16, fontWeight: '700' },
+  secondaryLabel: { color: tokens.color.secondary, fontSize: 15, fontWeight: '700' },
   textButton: { minHeight: 44, justifyContent: 'center' },
   textButtonLabel: { color: tokens.color.accent, fontSize: 16, fontWeight: '700' },
   pressed: { opacity: 0.88 },
   disabled: { opacity: 0.45 },
-  disclaimer: { fontSize: 13, color: tokens.color.muted, lineHeight: 19 },
+  disclaimer: {
+    fontSize: 12,
+    color: tokens.color.muted,
+    lineHeight: 19,
+    borderLeftWidth: 2,
+    borderLeftColor: tokens.color.line,
+    paddingLeft: 14
+  },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 7,
     borderRadius: tokens.radius.pill,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
+    paddingVertical: 7,
+    paddingLeft: 7,
+    paddingRight: 11,
     alignSelf: 'flex-start'
   },
-  chipIcon: { fontSize: 16, fontWeight: '700' },
-  chipLabel: { fontSize: 14, fontWeight: '700', flexShrink: 1 },
+  chipIcon: {
+    width: 19,
+    height: 19,
+    borderRadius: 10,
+    borderWidth: 1,
+    textAlign: 'center',
+    lineHeight: 17,
+    fontSize: 11,
+    fontWeight: '700',
+    overflow: 'hidden'
+  },
+  chipLabel: { fontSize: 12, fontWeight: '700', flexShrink: 1 },
   progress: { gap: 8, paddingVertical: 4 },
   progressRow: { flexDirection: 'row', gap: 8 },
   progressDot: { flex: 1, height: 6, borderRadius: 99, backgroundColor: tokens.color.line },
   progressDotOn: { backgroundColor: tokens.color.accent },
+  tabDock: { position: 'absolute', left: 0, right: 0, bottom: 14, alignItems: 'center' },
   tabBar: {
+    width: '92%',
+    maxWidth: 410,
+    height: 68,
     flexDirection: 'row',
-    borderTopWidth: 1,
-    borderTopColor: tokens.color.line,
-    backgroundColor: tokens.color.surface,
-    paddingHorizontal: 8,
-    paddingTop: 8,
-    paddingBottom: 10
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 18,
+    borderWidth: 1,
+    borderColor: tokens.color.line,
+    borderRadius: 24,
+    backgroundColor: 'rgba(255,255,255,0.94)'
   },
-  tabItem: { flex: 1, alignItems: 'center', minHeight: 48, justifyContent: 'center', gap: 4 },
+  tabItem: { width: 44, height: 56, alignItems: 'center', justifyContent: 'center', gap: 6 },
   tabDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: tokens.color.accent },
   tabDotOff: { width: 6, height: 6 },
-  more: { gap: 4, paddingTop: 4 }
+  linkRow: {
+    minHeight: 48,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderBottomWidth: 1,
+    borderBottomColor: tokens.color.line,
+    paddingVertical: 12
+  },
+  linkLabel: { color: tokens.color.ink, fontSize: 14, fontWeight: '600' },
+  serviceBanner: {
+    backgroundColor: '#F8D9C8',
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    gap: 6
+  },
+  serviceText: { color: '#8A3210', fontSize: 14, lineHeight: 20 },
+  serviceAction: { color: '#8A3210', fontWeight: '700', fontSize: 16, minHeight: 44 }
 });

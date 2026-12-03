@@ -114,7 +114,8 @@ export const seedDemoLabels = async (): Promise<void> => {
       rxcui: ['36437'],
       ingredientRxcuis: ['36437'],
       effectiveTime: '20240101',
-      drugInteractions: 'No hormonal contraceptive interaction is described in this demo excerpt.',
+      drugInteractions:
+        'Studies of SSRIs taken with hormonal contraception did not show the combined pill working less well. Sertraline itself was not one of the drugs in those studies. That is not the same as safe.',
       contraindications: 'Do not use with pimozide, or with a monoamine oxidase inhibitor, or within 14 days of stopping one.',
       warningsAndCautions:
         'Sertraline can increase the risk of bleeding, especially with aspirin, NSAIDs, or warfarin. Serotonin syndrome can occur when it is combined with other serotonergic drugs.',

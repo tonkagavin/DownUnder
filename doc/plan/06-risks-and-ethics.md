@@ -41,12 +41,15 @@ The product's value proposition, "we tell you which of the many interactions act
 | E10 | Conflicts of interest: pharma, pharmacy, or telehealth partners influencing rules or recommendations | L | H | Rules sourced only from guidelines, labels, and advisor review; partners get API access, never rules influence; disclosed funding; no drug or brand recommendations | CEO, Advisor | Governance document before first partner contract |
 | E11 | Unverified claims inherited from hackathon materials (ibuprofen raises BP with BC; "majority of college women"; 47.2% hormonal use) reaching investors | M | M | Purge from all materials; cite only verified figures; this plan marks estimates | Gavin | |
 | E12 | Sandai brand and governance risk: a safety product with Sandai's name on it fails publicly | L | H (for Sandai) | Gates with CEO review; incident plan; clear scope statements; honest comms | CEO | Does Sandai want its name on the patient-facing product? |
+| E13 | Claiming the app prevents deaths | M | H | Jeremy said this on 2026-12-03. It is not measured. Deck and school email use contraceptive failure and teratogen exposure, not lives saved | Gavin | |
+| E14 | Real student medication lists in a system before the advisor, the gold set, and counsel | M | H | The trial he asked for is a clinician preview on practice cases. No student data until those three exist | Gavin, Counsel | |
+| E15 | Saying alcohol or cannabis is already in the rules | M | H | They are not in the tables. A sourced row and the advisor come first. Until then the honest result is not enough information, and the deck does not claim the check | Advisor, Gavin | |
 
 ## 4. What we will never do
 
 Operating commitments to be adopted by the founder and Sandai and written into the operating agreement or charter:
 
-1. Never sell, share, or license user data to anyone, including researchers, advertisers, or partners. De-identified aggregates are shown only to the paying institution about its own population, with small-cell suppression, and never leave the platform.
+1. Never sell, share, or license user data to anyone, including researchers, advertisers, or partners. De-identified aggregates are shown only to the paying institution about its own population, with small-cell suppression, and never leave the platform. On 2026-12-03 a later private sale of opt-in totals was proposed in conversation. It is not adopted. This line stays until Gavin and counsel change it in writing.
 2. Never run advertising, affiliate links, sponsored content, or pharma-funded features.
 3. Never use the word "safe", "protected", or a green checkmark to describe a medication-and-method combination.
 4. Never present a verdict without the source that produced it.
@@ -78,3 +81,4 @@ Operating commitments to be adopted by the founder and Sandai and written into t
 ## Progress log
 
 - 2026-11-07: Initial draft.
+- 2026-12-03: Added E13–E15 from the CEO meeting. Data-sale ban left in place; the later-totals idea is noted and not adopted.

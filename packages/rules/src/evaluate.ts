@@ -249,13 +249,14 @@ export const evaluateCheck = (input: CheckInput): CheckResult => {
       const reverse = reverseEffects.find((row) => row.rxcui === ingredient.rxcui);
       if (reverse && methodCode && reverse.affectedMethodCategories.includes(methodCode)) {
         tableHit = true;
+        const methodChangesDrug = reverse.direction === 'methodAltersMedLevels';
         findings.push({
           id: reverse.id,
           outcome: reverse.severity,
           direction: reverse.direction,
           mechanism: reverse.mechanism,
-          subjectName: methodName,
-          objectName: ingredient.name,
+          subjectName: methodChangesDrug ? methodName : ingredient.name,
+          objectName: methodChangesDrug ? ingredient.name : methodName,
           why: fill(reverse.why, { drug: ingredient.name, method: methodName }),
           whatToDo: fill(reverse.whatToDo, { drug: ingredient.name, method: methodName }),
           durationNote: reverse.durationNote,
@@ -334,31 +335,28 @@ export const evaluateCheck = (input: CheckInput): CheckResult => {
         });
       }
 
-      const status = input.labelStatusByIngredient[ingredient.rxcui];
-      if (labelFailed(status) && !tableHit) {
-        findings.push(
-          insufficientFinding(
-            ingredient.name,
-            methodName,
-            'we could not read the official label right now',
-            `labelFail.${ingredient.rxcui}`
-          )
-        );
-      }
     }
 
-    const anyIngredientFailed = ingredients.some((ingredient) => labelFailed(input.labelStatusByIngredient[ingredient.rxcui]));
-    const allLabelsPresent = ingredients.every((ingredient) => labelOk(input.labelStatusByIngredient[ingredient.rxcui]));
-    const medHasTableFinding = findings.some(
-      (finding) => finding.subjectName === med.displayName || ingredients.some((ingredient) => finding.subjectName === ingredient.name)
-    );
-
-    if (!medHasTableFinding && !anyIngredientFailed && allLabelsPresent && methodCode && methodCode !== 'notSure') {
-      findings.push(noneKnownFinding(med.displayName, methodName, `none.${med.displayName}`));
-    } else if (!medHasTableFinding && !allLabelsPresent && !anyIngredientFailed) {
-      findings.push(
-        insufficientFinding(med.displayName, methodName, 'a label was not available for this product', `noLabel.${med.displayName}`)
-      );
+    // A salt with no label must not outrank a table hit on the base ingredient.
+    if (!tableHit) {
+      const anyIngredientFailed = ingredients.some((ingredient) => labelFailed(input.labelStatusByIngredient[ingredient.rxcui]));
+      const allLabelsPresent = ingredients.every((ingredient) => labelOk(input.labelStatusByIngredient[ingredient.rxcui]));
+      if (anyIngredientFailed) {
+        findings.push(
+          insufficientFinding(
+            med.displayName,
+            methodName,
+            'we could not read the official label right now',
+            `labelFail.${med.displayName}`
+          )
+        );
+      } else if (allLabelsPresent && methodCode && methodCode !== 'notSure') {
+        findings.push(noneKnownFinding(med.displayName, methodName, `none.${med.displayName}`));
+      } else {
+        findings.push(
+          insufficientFinding(med.displayName, methodName, 'a label was not available for this product', `noLabel.${med.displayName}`)
+        );
+      }
     }
   }
 

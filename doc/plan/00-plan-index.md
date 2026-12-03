@@ -1,18 +1,18 @@
 # DownUnder plan · Index
 
-Investor-ready product and business plan for DownUnder, a women's medication-safety app that checks birth control against other medications in both directions and lists adverse effects the FDA label reports for her body. Pitched as a Sandai-backed venture; B2B buyers first with a free consumer front door; privacy-first, no ads, no data sales. The source of facts about the current app and the original roadmap is the extract at `../../internal/downunder-roadmap-extract.md` (Project store, internal). This plan builds on it and does not contradict it.
+Investor-ready product and business plan for DownUnder, a women's medication-safety app that checks birth control against other medications in both directions and lists adverse effects the FDA label reports for her body. Pitched to Sandai's CEO on 2026-12-03. B2B buyers first, with a free patient front door; privacy-first, no ads. The written rule is still no sale of user data. A later private sale of opt-in totals was discussed and is not adopted. See [06-risks-and-ethics.md](./06-risks-and-ethics.md) §4. The original roadmap extract is [downunder-roadmap-extract.md](./downunder-roadmap-extract.md). Facts about the running demo are in [01-product-definition.md](./01-product-definition.md) §2, not in that extract.
 
-Founder: Gavin McKay (Sandai). First audience: Sandai's CEO. Second: clinical advisor and pilot campus. Third: investors after Gate 3.
+Founder: Gavin McKay. First audience: Sandai's CEO (meeting held 2026-12-03). Second: clinical advisor and a first health-center trial. Third: investors after Gate 3. What he asked for next is in [../pitch/post-meeting-jeremy.md](../pitch/post-meeting-jeremy.md).
 
 ## 1. What each document is for
 
 | Doc | Purpose | Read it when |
 |---|---|---|
 | [01-product-definition.md](./01-product-definition.md) | What the app is and does today (honestly), what it does not do, problem evidence, personas, and a three-horizon feature roadmap with dependencies | Scoping work, writing the pilot proposal, answering "what is it" |
-| [02-technical-architecture.md](./02-technical-architecture.md) | Backend choice (TypeScript/Fastify plus an offline Python extraction service), rules engine as data, Postgres model, live data sources, AI scope, auth/PHI/HIPAA-FERPA posture, audit, FDA CDS criteria, deploy/CI/testing, gold-set harness, platform order, diagrams, migration from the current repo | Building anything; security or privacy review; technical diligence |
+| [02-technical-architecture.md](./02-technical-architecture.md) | What is running (Fastify, Drizzle, PGlite, Expo web, YAML rules) and the production target (Postgres, extraction that never overrides a rule), data sources, AI scope, auth/PHI posture, gold-set harness, platform order | Building anything; security or privacy review; technical diligence |
 | [03-frontend-and-ux.md](./03-frontend-and-ux.md) | HCI principles applied (Nielsen, Fitts/Hick, progressive disclosure, risk communication, WCAG 2.2 AA, health literacy), screen-by-screen outline for patient and clinician, the four-outcome risk vocabulary, privacy UX | Designing screens; comprehension testing; copy review with counsel |
 | [04-business-plan-and-timeline.md](./04-business-plan-and-timeline.md) | Market sizing with explicit assumptions, buyers and pricing hypotheses, GTM, competition and wedge, regulatory path, unit economics, funding by stage, the step-by-step timeline across six phases and five gates with exit criteria and kill risks | Preparing the CEO or investor conversation; planning each quarter |
-| [05-pitch-and-influence-playbook.md](./05-pitch-and-influence-playbook.md) | For Gavin: one-liner, 90-second CEO script, 10-slide deck with notes, objections and answers, how to operate when you are not a salesperson, influence principles with ethical limits, pre-meeting checklist, leave-behind | The day before any meeting |
+| [05-pitch-and-influence-playbook.md](./05-pitch-and-influence-playbook.md) | One-liner, objections, and influence limits. Day-of words are in [../pitch/meeting-script-v1.md](../pitch/meeting-script-v1.md) and [../pitch/meeting-script-v2.md](../pitch/meeting-script-v2.md). Clicks are in [../pitch/demo-script.md](../pitch/demo-script.md) | The day before any meeting |
 | [06-risks-and-ethics.md](./06-risks-and-ethics.md) | Technical and ethical risk register with likelihood, impact, mitigation, owner, open question; the "never do" list; review cadence | Every gate review; any incident; diligence |
 
 ## 2. How to use these documents to track progress
@@ -27,29 +27,29 @@ Founder: Gavin McKay (Sandai). First audience: Sandai's CEO. Second: clinical ad
 
 | Doc | Status | Last reviewed | Reviewed by | Next review due |
 |---|---|---|---|---|
-| 00-plan-index | Draft | 2026-11-07 | — | Before CEO meeting |
-| 01-product-definition | Draft | 2026-11-07 | — | After clinical advisor signs (Gate 1) |
-| 02-technical-architecture | Draft | 2026-11-07 | — | End of scoping sprint (Dec 2026) |
-| 03-frontend-and-ux | Draft | 2026-11-07 | — | Before comprehension testing (Phase 1) |
-| 04-business-plan-and-timeline | Draft | 2026-11-07 | — | Before CEO meeting; monthly thereafter |
-| 05-pitch-and-influence-playbook | Draft | 2026-11-07 | — | Day before CEO meeting |
-| 06-risks-and-ethics | Draft | 2026-11-07 | — | Gate 1 |
+| 00-plan-index | Active | 2026-12-03 | Gavin, after the CEO meeting | Monthly |
+| 01-product-definition | Active | 2026-12-03 | — | After clinical advisor signs (Gate 1) |
+| 02-technical-architecture | Active | 2026-12-03 | — | Before a hosted pilot |
+| 03-frontend-and-ux | Active | 2026-12-03 | — | Before comprehension testing (Phase 1) |
+| 04-business-plan-and-timeline | Active | 2026-12-03 | — | Monthly; after Jeremy corrects the 80/20 |
+| 05-pitch-and-influence-playbook | Active | 2026-12-03 | — | Before the next meeting |
+| 06-risks-and-ethics | Active | 2026-12-03 | — | Gate 1 |
 
 ## 3. Key recommendations in one place
 
-- Backend: keep TypeScript on Node, move Express to Fastify, rules engine as pure TS over versioned YAML tables, Postgres with Drizzle; one offline Python service for label NLP extraction; no Go. ([02](./02-technical-architecture.md) §1)
-- Platform order: responsive web first (patient mobile-first, clinician desktop-first), native Expo mobile after Gate 3, partner API and SMART on FHIR after Gate 4. ([02](./02-technical-architecture.md) §8)
-- First buyer: one campus health center with an existing contact, entered through a quality-improvement pilot for August 2027, sold to the clinician who answers interaction questions today. ([04](./04-business-plan-and-timeline.md) §4)
-- First ask of Sandai's CEO: back a four-week scoping sprint (Gavin's time, a few hours of legal, one clinician introduction) and settle the structure and IP question; not venture funding in meeting one. ([05](./05-pitch-and-influence-playbook.md) §2, §7.1)
+- Running demo: TypeScript, Fastify, Drizzle, PGlite, Expo web, rules as YAML. Production target remains Postgres. Label extraction runs inside the API on a cached label and cannot override a rule. ([02](./02-technical-architecture.md) §0)
+- Platform order: the campus demo is responsive web now. Native Expo as a store app stays after Gate 3. Partner API and SMART on FHIR stay after Gate 4. ([02](./02-technical-architecture.md) §8)
+- Near-term motion, from the 2026-12-03 meeting: do not sell yet. A free clinician preview on practice cases, no student medication lists. Triangle campus emails only after Jeremy reviews them. A community health center in his network may be a better first trial than a campus. ([04](./04-business-plan-and-timeline.md) §4)
+- Ask he left: a five-slide deck, a blurb he can forward, and a written correction of the 80/20. Not a wire and not a venture round. ([../pitch/post-meeting-jeremy.md](../pitch/post-meeting-jeremy.md))
 - Biggest risk: false reassurance from a "no known interaction" result; mitigated by removing "safe" from the vocabulary, first-class abstention, a zero-dangerous-miss gate on a pharmacist-labeled gold set, and a clinician loop. ([06](./06-risks-and-ethics.md) §1)
 
 ## 4. Top 10 decisions still open for Gavin
 
 | # | Decision | Why it matters | Where it is discussed | Needed by |
 |---|---|---|---|---|
-| 1 | Sandai relationship and IP: spinout, internal venture, or sponsored project; invention-assignment status; whether Sandai's name goes on the patient product | Determines who owns what, SBIR eligibility, investor structure, and brand exposure | [04](./04-business-plan-and-timeline.md) §6, §8; [06](./06-risks-and-ethics.md) E12 | Before or at the first CEO meeting |
+| 1 | What the offered 80/20 covers (company, IP, grant money), what Sandai puts in (credibility, introductions, marketing, grant writing, development), and who owns the IP before there is a company | SBIR eligibility, what can be said to a school, and whether Sandai's name is on the product | [04](./04-business-plan-and-timeline.md) §8; [../pitch/post-meeting-jeremy.md](../pitch/post-meeting-jeremy.md); [06](./06-risks-and-ethics.md) E12 | Before any school email or grant |
 | 2 | Interaction data strategy: curated tables plus mirrored labels now; whether and when to add a commercial license (DrugBank, FDB, Medi-Span, Lexicomp) | Coverage, cost, redistribution terms for patient display | [02](./02-technical-architecture.md) §4; [06](./06-risks-and-ethics.md) T1, T4 | Gate 2 |
-| 3 | Pilot campus and contract type: which campus (NC State contact?), free or $5k, who signs, HIPAA or FERPA | Academic calendar makes this the critical path to August 2027 | [04](./04-business-plan-and-timeline.md) §4, §9 Phase 1 | LOI by June 2027 |
+| 3 | First trial: Triangle campus or a community health center Jeremy already knows. Clinician preview on practice cases, not live student lists. Who signs, HIPAA or FERPA | He asked for free use and users before any sale | [04](./04-business-plan-and-timeline.md) §4 | After he reviews the outreach draft |
 | 4 | Clinical advisor: who, compensation (stipend plus equity), authorship terms | Gate 1 requires it; labeling schema depends on it | [04](./04-business-plan-and-timeline.md) §9 step 0.4 | January 2027 |
 | 5 | Pricing model: confirm or revise the campus tier sheet and telehealth API pricing after the first ten buyer conversations | Unit economics and seed narrative | [04](./04-business-plan-and-timeline.md) §3, §7 | Before Gate 3 |
 | 6 | Regulatory posture for the patient view: informational-only copy with evidence, or gate `none_known` behind clinician confirmation during the pilot | Device exposure and false-reassurance harm | [02](./02-technical-architecture.md) §6.5; [06](./06-risks-and-ethics.md) E1, E6 | Counsel memo, January 2027 |
@@ -62,7 +62,7 @@ Also pending but smaller: grant timing and SBIR eligibility (follows from #1); m
 
 ## 5. Files
 
-All under `/cursor/stores/bc-1f85a0c4-b2ad-4d85-8eea-b52f14a8a426/docs/downunder/`:
+Plan, in `doc/plan/`:
 
 - `00-plan-index.md` (this file)
 - `01-product-definition.md`
@@ -71,7 +71,19 @@ All under `/cursor/stores/bc-1f85a0c4-b2ad-4d85-8eea-b52f14a8a426/docs/downunder
 - `04-business-plan-and-timeline.md`
 - `05-pitch-and-influence-playbook.md`
 - `06-risks-and-ethics.md`
+- `pricing-hypothesis.md` — where the dollar figures come from
+- `downunder-roadmap-extract.md` — the November 2026 extract of the retired shell
+- `downunder-beta-build-brief.md` — historical handoff; the demo followed it
+
+Pitch, in `doc/pitch/`:
+
+- `post-meeting-jeremy.md` — 2026-12-03 notes and the email
+- `meeting-script-v1.md` and `meeting-script-v2.md` — what to say
+- `demo-script.md` — what to click
+
+The current demo diagram is [../systemArchitecture.md](../systemArchitecture.md).
 
 ## Progress log
 
 - 2026-11-07: Initial draft.
+- 2026-12-03: Meeting held. Index points at the running demo and the post-meeting notes.

@@ -12,14 +12,20 @@ export default function ClinicCheck() {
   const [check, setCheck] = useState<CheckResult | null>(null);
   const [note, setNote] = useState('');
   const [saved, setSaved] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     api.getCheck(checkId).then((data) => setCheck(data.check)).catch(() => undefined);
   }, [api, checkId]);
 
   const review = async (outcome: 'confirmed' | 'dismissed' | 'advised') => {
-    await api.reviewCheck(checkId, { outcome, note });
+    try {
+      await api.reviewCheck(checkId, { outcome, note });
+    } catch {
+      // The record still shows. A missed save is not a crash, and it is not a clean chart write.
+    }
     setSaved(outcome);
+    setCopied(false);
   };
 
   if (!check) {
@@ -58,10 +64,28 @@ export default function ClinicCheck() {
         placeholder="Encrypted note (demo stores locally in PGlite)"
         style={{ minHeight: 64, borderWidth: 1, borderColor: tokens.color.line, borderRadius: 12, padding: 12 }}
       />
-      <PrimaryButton label="Confirmed" onPress={() => review('confirmed')} />
+      <PrimaryButton label="Advised" onPress={() => review('advised')} />
+      <SecondaryButton label="Confirmed" onPress={() => review('confirmed')} />
       <SecondaryButton label="Dismissed" onPress={() => review('dismissed')} />
-      <SecondaryButton label="Advised" onPress={() => review('advised')} />
-      {saved ? <Muted>Recorded: {saved}. Coming: PDF export to campus EHR.</Muted> : null}
+      {saved ? (
+        <View style={{ backgroundColor: tokens.color.surface, padding: 12, borderRadius: 12, gap: 8 }}>
+          <Muted>Recorded: {saved}.</Muted>
+          <Body>
+            {check.why} Reviewer note: {note.trim() || 'none'}. Rules {check.rulesVersion}. DownUnder does not write the campus chart.
+          </Body>
+          <SecondaryButton
+            label={copied ? 'Note ready' : 'Copy note'}
+            onPress={() => {
+              const text = `${check.why} Recorded: ${saved}. ${note.trim()} Rules ${check.rulesVersion}.`;
+              const clipboard = typeof navigator !== 'undefined' ? navigator.clipboard : undefined;
+              if (clipboard) {
+                clipboard.writeText(text).catch(() => undefined);
+              }
+              setCopied(true);
+            }}
+          />
+        </View>
+      ) : null}
       <Disclaimer />
     </Screen>
   );

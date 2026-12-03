@@ -2,6 +2,8 @@
 
 Written 2026-11-07. This explains the dollar figures in [04-business-plan-and-timeline.md](./04-business-plan-and-timeline.md) §2.2, §3, and §7. It does not replace them. Those figures are hypotheses. No buyer has agreed to one, and no vendor price list was used to set them.
 
+On 2026-12-03 Jeremy Williams said the product is worth the money in his eyes. He did not agree a price, and he said not to sell yet. These figures stay hypotheses. The written rule is still no sale of user data. A later private sale of opt-in totals was discussed and is not adopted.
+
 The roadmap PDF that the plan is built on does not contain prices. The extract says so directly. See [downunder-roadmap-extract.md](./downunder-roadmap-extract.md) §1.8.
 
 ## 1. What was decided before any dollar amount
@@ -77,3 +79,7 @@ These are the sources the plan actually names. They support who the buyer is, wh
 ## 6. What this document will not do
 
 It will not treat $6,000–$30,000 as a fact a buyer has accepted. It will not reuse the hackathon's $4.99 price. It will not turn the $180–250 million band into a claim about revenue DownUnder will collect. The next real number is whatever a health center says when shown the tier sheet. Until then, the sentence in the email is the accurate one: these are our current hypotheses.
+
+## Progress log
+
+- 2026-12-03: Jeremy said it is worth the money and did not name a price.

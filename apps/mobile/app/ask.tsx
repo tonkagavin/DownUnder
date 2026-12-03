@@ -8,7 +8,7 @@ import { Body, Card, Disclaimer, Muted, PrimaryButton, Screen, Title } from '../
 
 const prompts = [
   'Does rifampin affect the pill?',
-  'What adverse effects can this medicine cause?',
+  'Does lamotrigine affect the pill?',
   'Do most antibiotics cancel the pill?'
 ];
 
@@ -27,6 +27,14 @@ export default function Ask() {
     try {
       const { ask } = await api.ask({ question: next, checkId });
       setAnswer(ask);
+    } catch {
+      setAnswer({
+        kind: 'refusal',
+        text: 'The check service did not answer. That does not mean the combination is fine. Ask a pharmacist, or try again.',
+        citations: [],
+        refusedReason: 'unavailable',
+        notMedicalAdvice: 'This is information from published labels and guidelines, not medical advice.'
+      });
     } finally {
       setBusy(false);
     }
@@ -60,7 +68,9 @@ export default function Ask() {
         {prompts.map((item) => (
           <Pressable
             key={item}
-            onPress={() => send(item)}
+            onPress={() => {
+              send(item).catch(() => undefined);
+            }}
             accessibilityRole="button"
             style={{
               borderRadius: 999,
@@ -82,7 +92,7 @@ export default function Ask() {
             {answer.kind === 'refusal' ? 'We cannot answer that' : 'From our sources'}
           </Text>
           <Body>{answer.text}</Body>
-          {answer.citations.map((item, index) => (
+          {(answer.citations ?? []).map((item, index) => (
             <Muted key={index}>
               {item.source}
               {item.section ? ` · ${item.section}` : ''}

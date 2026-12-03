@@ -49,6 +49,28 @@ describe('evaluateCheck', () => {
     expect(result.why.toLowerCase()).toContain('not affected');
   });
 
+  it('names sertraline, not the pill, and ignores a salt with no label', () => {
+    const result = evaluateCheck({
+      methodCode: 'chcPill',
+      medications: [],
+      searchedMedication: {
+        displayName: 'sertraline hydrochloride',
+        rxcuiInput: '155137',
+        ingredientRxcuis: ['36437', '155137'],
+        ingredientNames: ['sertraline', 'sertraline hydrochloride'],
+        resolved: true
+      },
+      healthFacts: facts(),
+      labelStatusByIngredient: { '36437': 'present', '155137': 'missing' }
+    });
+    expect(result.overall).toBe('noneKnownInSources');
+    expect(result.findings.every((finding) => finding.outcome !== 'insufficientInformation')).toBe(true);
+    expect(result.findings[0]?.subjectName).toBe('sertraline');
+    expect(result.findings[0]?.objectName).toBe('Combined pill');
+    expect(result.why.toLowerCase()).toContain('ssris');
+    expect(result.overall).not.toBe('insufficientInformation');
+  });
+
   it('flags lamotrigine reverse effect with combined pill', () => {
     const result = evaluateCheck({
       methodCode: 'chcPill',

@@ -13,14 +13,16 @@ Shorter: "Medication safety for women on birth control, with the evidence shown.
 Story arc (use this order every time: problem → proof → path):
 1. The gap: birth control and other medications are prescribed by different people; nobody checks the two against each other. Both directions.
 2. Why it is hard: the real task is separating the few drugs that matter from the many that don't, and knowing which methods are affected. Generic checkers and pharmacy alerts fail at exactly this.
-3. What we have: an MVP shell and a clear, validated path. Be the first to say the current engine is not it.
+3. What we have: a campus demo whose check is the rules engine, not the retired shell. Be the first to say the gold set is not signed and no student list is in a live system.
 4. What we will prove: a pharmacist-labeled gold set with published accuracy and zero dangerous misses; a campus pilot with clinician-confirmed flags and time saved.
 5. Why it grows: the same profile and engine become the medication-safety layer for women's health (reverse check, pregnancy, hormonal conditions, menopause), sold to campuses, telehealth, pharmacies, payers.
 6. The ask: specific, small, time-boxed.
 
 ## 2. 90-second pitch to Sandai's CEO
 
-Say it in your own words; keep the beats and the numbers.
+The first meeting happened on 2026-12-03. Do not reuse the four-week sprint ask below. What to say on a later day is [../pitch/meeting-script-v1.md](../pitch/meeting-script-v1.md) or [../pitch/meeting-script-v2.md](../pitch/meeting-script-v2.md). What to click is [../pitch/demo-script.md](../pitch/demo-script.md). What he asked for next, and the email, are in [../pitch/post-meeting-jeremy.md](../pitch/post-meeting-jeremy.md): a five-slide deck, a blurb he can forward, and a written correction of the 80/20.
+
+The pitch underneath is the November draft. Keep the beats. Do not read the ask at the end.
 
 "I want to show you something I've been building and ask for four weeks of your backing to find out if it's real.
 
@@ -142,7 +144,7 @@ Ethical floor: you are asking people to trust a safety tool. Anything that would
 ### 7.1 Sandai CEO (first meeting)
 - Who: Jeremy Williams, Sandai global CEO. Blunt, direct, charismatic. Loves AI and data; believes the future is AI creating for us and work becoming largely freelance. (Gavin's description, 2026-11-07.)
 - What that means for the pitch: lead with the data asset (gold set, accuracy table, versioned rules, cohort analytics) and the AI story told precisely (label extraction benchmarked against pharmacist labels; later cohort and adherence models), not the campus sales motion. Show the demo early; keep slides to a minimum; expect interruptions and answer them in one sentence. Frame the team model as small core plus specialist contractors (pharmacist labelers, counsel, contract engineers), which matches his view of work. Do not oversell "AI" past what the engine does; he will probe and the honesty is the credibility.
-- Goal: a yes to a four-week scoping sprint with named resources, plus clarity on structure and IP. Do not try to get venture funding in the first meeting.
+- Goal, after 2026-12-03: the five-slide deck and the blurb in his hands, and the 80/20 corrected in writing. Do not ask him to wire money. Do not email a school before he has seen the draft.
 - Volunteer: your employment agreement and IP question. Asking about it first is a sign of judgment, not a threat.
 - Likely objections: time away from Sandai work; liability to Sandai's brand; "is the market big enough". Prepare the "wedge, not TAM" answer.
 - End with: "What would you need to see in four weeks?"
@@ -177,3 +179,4 @@ Contact: Gavin McKay, Sandai
 
 - 2026-11-07: Initial draft.
 - 2026-11-07: Added CEO profile (Jeremy Williams) and pitch implications to §7.1.
+- 2026-12-03: Day-of words point at the pitch scripts. The four-week ask is retired.

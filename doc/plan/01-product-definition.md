@@ -6,38 +6,39 @@ Facts about the current app come from the repo survey in the roadmap extract (co
 
 ## 1. One paragraph
 
-DownUnder is a medication-safety check for women who use birth control. A user keeps one profile (contraceptive method, other medications, the few health facts that matter for eligibility) and asks two questions: "does this medication affect my birth control, and does my birth control affect it?" and "what adverse effects does the label report for this medicine on my body, whether or not birth control is involved?" The contraception answer is deterministic where published guidance exists (CDC US MEC, FSRH drug-interaction guidance, FDA labels), cites the exact source passage, says which drug affects which and how, and says "not enough information, ask a pharmacist" when the data is thin. The adverse-effect answer quotes the FDA label (boxed warning, adverse reactions, warnings, contraindications). It is a report of what the label lists, not a prediction of what will happen to her, and a missing list is never shown as "no adverse effects." It is sold to institutions that already answer this question badly or not at all (campus health centers first), with a free patient front door. It is not a diagnosis tool, does not replace a clinician, and never says "safe".
+DownUnder is a medication-safety check for women who use birth control. A user keeps one profile (contraceptive method, other medications, the few health facts that matter for eligibility) and asks two questions: "does this medication affect my birth control, and does my birth control affect it?" and "what adverse effects does the label report for this medicine on my body, whether or not birth control is involved?" The contraception answer is deterministic where published guidance exists (CDC US MEC, FSRH drug-interaction guidance, FDA labels), cites the exact source passage, says which drug affects which and how, and says "not enough information, ask a pharmacist" when the data is thin. On a check result, the adverse-effect answer quotes only the FDA label sentences tied to that birth-control method. The rest of the label (boxed warning, adverse reactions, warnings, contraindications) is on the medicine in her profile. It is a report of what the label lists, not a prediction of what will happen to her, and a missing list is never shown as "no adverse effects." It is sold to institutions that already answer this question badly or not at all (campus health centers first), with a free patient front door. It is not a diagnosis tool, does not replace a clinician, and never says "safe".
 
-## 2. What the app does today (MVP shell, commit `74a7fce`)
+## 2. What the campus demo does (2026-12-03)
 
-Honest status: a working profile/medication-list CRUD with a live RxNav typeahead and a non-functional interaction verdict.
+The November 2026 shell (Vite, Express, sql.js, a check that returned 500) is retired. The branch `campus-demo` is the walkthrough. The student product, without the clinician and director screens, is on `beta-build`.
 
-What works:
+Live in the demo, when the API is up:
 
-- Single local profile: name, age (12–60), height, weight, smoker, free-text conditions; one birth-control method from a seeded catalog of 8 (combined pill, progestin-only pill, hormonal IUD, copper IUD, patch, ring, Depo-Provera, implant).
-- Add/remove medications via RxNav `/drugs.json` typeahead (live and working).
-- Checker page: pick a medication, press "Check Interaction", see a result card (risk level, one fixed sentence of guidance, "also checked against" list, two disclaimers, two homepage links as "sources").
-- Stack: Vite + React 19 + TypeScript frontend, Node + Express 5 + TypeScript backend, SQLite via sql.js (whole file rewritten on each save), no auth, open CORS, no deployment.
+- One profile: method from the catalog, other medications by RxNav typeahead with a required product pick, age, smoking, and the eligibility flags that have a rule (smoking at 35 or older with a combined hormonal method, migraine with aura, high blood pressure, history of a blood clot).
+- A check with four outcomes: known interaction, possible interaction, none known in our sources, not enough information. It never says "safe." Rifampin against the combined pill is a known interaction. Lamotrigine is the other direction. Sertraline is none known in our sources, citing Berry-Bibee et al., Contraception, 2016, and that sentence is not "safe."
+- The result shows the label sentence tied to the method. The rest of that label is on the medicine in the profile.
+- Ask answers only from the reviewed tables. A question that does not name a table drug or a method by its stored name is refused.
+- A clinician can open a check, read the passage, record Advised, Confirmed, or Dismissed, and copy a note. The demo does not write a campus chart. In this demo every check from the session appears on that list. The product shows a check only after the student shares it.
+- A director screen shows sample-campus counts. Anything under 10 is hidden. There is no name and no medicine list. A button runs label extraction on the cached rifampin label. That extraction cannot override a guideline and does not receive a chart.
+- Privacy center: what is stored, consent toggles, who viewed, export, delete.
 
-What is broken or misleading:
+## 3. What it does not do (and must say so)
 
-- The core check calls RxNav `/REST/interaction/list.json`, retired by NLM on 2024-01-02; it returns 404, the call is not caught, and the request fails with HTTP 500 whenever the user has a hormonal method with an RxCUI or any profile medication with an RxCUI. That is the primary use case.
-- openFDA lookup searches `openfda.generic_name` with RxNav display names like `rifampin 150 MG Oral Capsule [Rifadin]`, which returns nothing; label text is almost always empty in real use.
-- Risk scoring is keyword matching over label text: "pregnancy" or "contraindicated" anywhere forces High; non-empty text with no keyword yields "Low — no major interaction signals detected", which is the false-reassurance failure the roadmap warns about.
-- No direction (which drug affects which), no mechanism, no birth-control-type specificity (copper IUD is scored like the pill), no use of age/smoking/BMI even though they are collected.
-- "Sources" are `rxnav.nlm.nih.gov` and `open.fda.gov` root URLs, not passages.
-- Check history is written but never read. Medication catalog and `defaultRiskNote` are seeded but unused.
-- Frontend hangs on "Checking…" if the backend returns a non-JSON error.
-- Tests: 4 unit tests on the keyword scorer, 1 profile round trip that mutates the committed SQLite file, 2 render tests. No CI.
+Sketches in the demo. The button opens a picture of the later screen. The check behind it does not run:
 
-## 3. What the app does not do (and must say so)
+- Missed-dose guidance, drugs that require birth control, Spanish, a pharmacist check with no student account, campus staff sign-in, a rules change log, a telehealth API.
+- Platform pictures: health-record connection, after graduation, hormonal conditions, pregnancy and breastfeeding, menopause, screening reminders, counts across campuses.
 
-- Does not check whether a medication requires reliable contraception (the reverse / teratogen check). Not built.
-- Does not apply US MEC eligibility (e.g., smoking at 35+ with combined hormonal methods, migraine with aura).
-- Does not support accounts, more than one user, a clinician, an institution, or any hosted deployment.
-- Does not cite evidence, version its rules, or record what source produced a verdict.
-- Does not abstain properly: "Unknown" only when every source is empty.
-- Does not handle supplements, OTC products, or emergency contraception interactions (e.g., ulipristal acetate followed by starting a hormonal method).
+Not built, and not to be claimed:
+
+- Alcohol and cannabis are not in the rules tables.
+- No passkey account. The demo uses a role switcher.
+- No pharmacist-signed gold set. The gate is still zero dangerous misses before a campus relies on it. The demo is not that set.
+- No live student pilot, and no student medication lists in a hosted system.
+- No evidence that the app prevents deaths.
+- Supplements and emergency contraception are only as complete as the rows that exist. A missing row is not enough information, not "no interaction."
+
+The phone frame and the `#e9bece` screen color are how the demo is presented. They are not a product requirement.
 
 ## 4. The user problem and the evidence
 
@@ -90,6 +91,8 @@ Administrators (health center director) are a secondary persona: they buy on de-
 ## 6. Feature roadmap in three horizons
 
 Dependencies refer to items in this table or to gates in [04-business-plan-and-timeline.md](./04-business-plan-and-timeline.md) §9.
+
+Status of these rows as of 2026-12-03. Live in the campus demo: N1, N2, N3 for the rows that exist (inducers, lamotrigine, sertraline none-known, a MEC subset), N4, N5, N6, N7, N8 as cached demo labels plus openFDA by RxCUI, N13 as a demo review, N14 as extraction on a cached label, N15, N16 as sample counts. A sketch only: N9, N10, N12, N17, and the Horizon 2 and 3 rows below. N11 is PGlite in the demo; Postgres is still the pilot target. The "why" column still records why the row was written. It is not a claim that the November shell is still running.
 
 ### Horizon 1 · Now (Phase 0 → Gate 1 → Phase 1; Nov 2026 – Jul 2027): fix and validate the core
 
@@ -152,3 +155,4 @@ Dependencies refer to items in this table or to gates in [04-business-plan-and-t
 ## Progress log
 
 - 2026-11-07: Initial draft.
+- 2026-12-03: §2–3 replaced with the campus demo. Horizon rows marked live, sketch, or not built.

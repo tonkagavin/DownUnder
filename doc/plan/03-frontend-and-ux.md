@@ -87,7 +87,7 @@ Admin
 | P5 | Home | Hub | Method chip, medication list, big "Check a medication" button, recent checks with outcome chips, privacy center link. | Fitts, visibility |
 | P6 | Check: pick medication | Start a check | Search box; also "Check my whole list" against method. | Flexibility |
 | P7 | Check: progress | Status | Three-step progress text; cancel. | Visibility |
-| P8 | Result | The answer | Header: outcome label + icon for the contraception question. One sentence why (direction stated). One sentence do-now. Then "Effects on your body": every adverse effect the label lists for the medicine and for the medicines already on her list, with the section name. An empty group says we could not read a list. Expanders: "Why and what to do", "Sources". Footer: "Checked against … / Not checked …", sources date, "Ask a pharmacist" button always present, "I'll do this: …" teach-back. | Progressive disclosure, risk comms |
+| P8 | Result | The answer | Header: outcome label + icon for the contraception question. One sentence why (direction stated). One sentence do-now. Then "Because of your birth control": only label sentences tied to the method. The rest of the label is on the medicine in the profile. An empty group is not "no adverse effects." Expanders: "Why and what to do", "Sources". Footer: "Checked against … / Not checked …", sources date, "Ask a pharmacist" always present, "I'll do this: …" teach-back. The teach-back choice stays on her phone. It does not file the check. | Progressive disclosure, risk comms |
 | P9 | Finding detail | Depth | Mechanism in plain terms, guideline action, alternatives that are not affected (e.g., IUD), how long the effect lasts (e.g., 28 days after stopping an inducer), label passage quoted with highlight. | Trust |
 | P10 | Not-enough-information | Honest abstention | Neutral treatment; why we couldn't tell (no product match / label unavailable / conflicting sources); pharmacist finder; "try again later" if upstream. | Error recovery |
 | P11 | Find help | Route to a human | Campus clinic hours and phone (tenant-configured), pharmacist locator, telehealth link if the tenant is a telehealth partner. | Consistent help |
@@ -95,6 +95,8 @@ Admin
 | P13 | Reminders (Horizon 2) | Adherence | Opt-in only; missed-dose guidance per method from US SPR; no notification content reveals the method on the lock screen. | Privacy UX |
 
 Mobile-native (Horizon 3) reuses P1–P13 with platform navigation; adds passkey prompts and local encrypted cache.
+
+The campus demo (2026-12-03) shows P5–P8, P11, P12, Ask, a clinician worklist and review, and sample-campus counts as live screens. Missed-dose guidance, drugs that require birth control, Spanish, pharmacist mode, campus sign-in, and the Horizon 3 modules are sketches: the button opens a picture and the check does not run. The demo is drawn inside a phone on a white page, with the screen color `#e9bece`. That frame is how the demo is presented. It is not a product requirement.
 
 ## 4. Screen-by-screen: clinician view
 
@@ -153,3 +155,4 @@ Testing plan: comprehension testing with 8–12 students per iteration (think-al
 ## Progress log
 
 - 2026-11-07: Initial draft.
+- 2026-12-03: Result screen limited to method-linked label sentences. Sketch screens and the demo phone frame noted.

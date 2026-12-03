@@ -13,13 +13,26 @@ This branch is the campus demo only. The student product lives on `beta-build`.
 
 ## Run
 
+From the repo root, with Node installed:
+
 ```bash
 npm install
-npm run dev
+DOWNUNDER_DB=/tmp/downunder-visit npm run dev
 ```
 
-- API: http://localhost:4000
+`DOWNUNDER_DB` points the API at a fresh database. The default folder, `apps/api/data/downunder`, can abort on startup.
+
+- API: http://localhost:4000/api/health
 - Campus demo: http://localhost:8081
+
+The demo opens in a phone on a white page. Press **Start with Maya**. The switcher at the top of the phone moves between patient, clinician, and admin.
+
+To run the two processes yourself, use two terminals:
+
+```bash
+DOWNUNDER_DB=/tmp/downunder-visit npm run dev:api
+npm run dev:web
+```
 
 Open Maya (combined pill, sertraline), Dr. Reyes’s worklist, or the admin dashboard from the hub or the role switcher. Search **rifampin** (known interaction, and the label sentence about hormonal contraceptives). **Lamotrigine** (the pill can lower its levels). **Amoxicillin** (pick the product: no known contraception interaction, and no method-linked adverse effect on the result). **Mystery herb** (not enough information). Open sertraline on the profile for the rest of its label.
 

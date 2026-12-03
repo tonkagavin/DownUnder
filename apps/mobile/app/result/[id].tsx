@@ -14,6 +14,7 @@ export default function Result() {
   const [openWhy, setOpenWhy] = useState(false);
   const [openSources, setOpenSources] = useState(false);
   const [teach, setTeach] = useState<string | null>(null);
+  const [missing, setMissing] = useState(false);
 
   useEffect(() => {
     if (check) return;
@@ -23,14 +24,18 @@ export default function Result() {
         setCheck(data.check);
         setLastCheck(data.check);
       })
-      .catch(() => undefined);
+      .catch(() => setMissing(true));
   }, [api, check, id, setLastCheck]);
 
   if (!check) {
     return (
       <Screen tabs>
-        <Title>Loading result</Title>
-        <Body>Reading your check…</Body>
+        <Title>{missing ? 'This check did not load' : 'Loading result'}</Title>
+        <Body>
+          {missing
+            ? 'The check service did not answer. That does not mean the combination is fine. Ask a pharmacist, or try again.'
+            : 'Reading your check…'}
+        </Body>
       </Screen>
     );
   }
@@ -42,6 +47,9 @@ export default function Result() {
       <OutcomeChip outcome={check.overall} />
       <Title>{check.why}</Title>
       <Body>{check.whatToDo}</Body>
+      <Pressable onPress={() => router.push('/how')} accessibilityRole="button" accessibilityLabel="What does this mean?">
+        <Text style={styles.link}>What does this mean?</Text>
+      </Pressable>
       <BodyEffects effects={check.bodyEffects} />
 
       <Pressable onPress={() => setOpenWhy(!openWhy)} accessibilityRole="button" accessibilityLabel="Why and what to do">

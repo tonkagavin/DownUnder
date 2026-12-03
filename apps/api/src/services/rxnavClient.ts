@@ -39,6 +39,7 @@ const KNOWN: Record<string, { name: string; rxcui: string }> = {
   doxycycline: { name: 'doxycycline', rxcui: '3640' },
   ibuprofen: { name: 'ibuprofen', rxcui: '5640' },
   sertraline: { name: 'sertraline', rxcui: '36437' },
+  'sertraline hydrochloride': { name: 'sertraline', rxcui: '36437' },
   zoloft: { name: 'sertraline', rxcui: '36437' },
   acetaminophen: { name: 'acetaminophen', rxcui: '161' },
   cetirizine: { name: 'cetirizine', rxcui: '20610' },
@@ -60,7 +61,7 @@ export const searchMedicationByName = async (query: string): Promise<MedicationS
   const q = query.trim().toLowerCase();
   if (q.length < 2) return [];
   const local = Object.entries(KNOWN)
-    .filter(([key]) => key.includes(q) || KNOWN[key].name.toLowerCase().includes(q))
+    .filter(([key, value]) => q.includes(key) || key.includes(q) || q.includes(value.name.toLowerCase()) || value.name.toLowerCase().includes(q))
     .map(([, value]) => ({ rxcui: value.rxcui, name: value.name, tty: 'IN' }));
   try {
     const response = await timedFetch(`${RXNAV}/drugs.json?name=${encodeURIComponent(query)}`);
@@ -78,6 +79,23 @@ export const searchMedicationByName = async (query: string): Promise<MedicationS
   } catch {
     return dedupe(local).slice(0, 10);
   }
+};
+
+/** Precise-ingredient salts that are the same drug as the base ingredient we have a rule for. */
+const SALT_BASE: Record<string, { rxcui: string; name: string }> = {
+  '155137': { rxcui: '36437', name: 'sertraline' }
+};
+
+const toBaseIngredients = (rxcuis: string[], names: string[]): { rxcui: string; name: string }[] => {
+  const seen = new Set<string>();
+  const out: { rxcui: string; name: string }[] = [];
+  rxcuis.forEach((rxcui, index) => {
+    const base = SALT_BASE[rxcui] ?? { rxcui, name: names[index] ?? rxcui };
+    if (seen.has(base.rxcui)) return;
+    seen.add(base.rxcui);
+    out.push(base);
+  });
+  return out;
 };
 
 const dedupe = (hits: MedicationSearchHit[]): MedicationSearchHit[] => {
@@ -106,12 +124,13 @@ export const resolveMedication = async (input: {
 
   const cached = await db.select().from(rxnormCache).where(eq(rxnormCache.rxcui, rxcuiInput)).limit(1);
   if (cached[0]) {
+    const base = toBaseIngredients(cached[0].ingredientRxcuis, cached[0].ingredientNames);
     return {
       displayName: input.displayName,
       rxcuiInput,
-      ingredientRxcuis: cached[0].ingredientRxcuis,
-      ingredientNames: cached[0].ingredientNames,
-      resolved: cached[0].ingredientRxcuis.length > 0
+      ingredientRxcuis: base.map((row) => row.rxcui),
+      ingredientNames: base.map((row) => row.name),
+      resolved: base.length > 0
     };
   }
 
@@ -125,22 +144,29 @@ export const resolveMedication = async (input: {
       const data = (await response.json()) as {
         relatedGroup?: { conceptGroup?: { tty?: string; conceptProperties?: { rxcui: string; name: string }[] }[] };
       };
-      const ins: { rxcui: string; name: string }[] = [];
+      const byTty: Record<string, { rxcui: string; name: string }[]> = {};
       for (const group of data.relatedGroup?.conceptGroup ?? []) {
-        if (group.tty === 'IN' || group.tty === 'PIN' || group.tty === 'MIN') {
-          for (const concept of group.conceptProperties ?? []) {
-            ins.push({ rxcui: concept.rxcui, name: concept.name });
-          }
-        }
+        const tty = group.tty ?? '';
+        if (tty !== 'IN' && tty !== 'PIN' && tty !== 'MIN') continue;
+        byTty[tty] = group.conceptProperties ?? [];
       }
-      if (ins.length) {
-        ingredientRxcuis = [...new Set(ins.map((row) => row.rxcui))];
-        ingredientNames = ingredientRxcuis.map((rxcui) => ins.find((row) => row.rxcui === rxcui)?.name ?? input.displayName);
+      const chosen = byTty.IN?.length ? byTty.IN : byTty.MIN?.length ? byTty.MIN : byTty.PIN;
+      if (chosen?.length) {
+        const base = toBaseIngredients(
+          chosen.map((row) => row.rxcui),
+          chosen.map((row) => row.name)
+        );
+        ingredientRxcuis = base.map((row) => row.rxcui);
+        ingredientNames = base.map((row) => row.name);
       }
     }
   } catch {
     // keep local fallback; never throw
   }
+
+  const base = toBaseIngredients(ingredientRxcuis, ingredientNames);
+  ingredientRxcuis = base.map((row) => row.rxcui);
+  ingredientNames = base.map((row) => row.name);
 
   await db
     .insert(rxnormCache)

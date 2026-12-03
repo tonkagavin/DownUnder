@@ -26,6 +26,8 @@ export default function Home() {
     try {
       const { check } = await api.createCheck({ checkWholeList: true });
       router.push(`/result/${check.id}`);
+    } catch {
+      // The banner at the top says the service is down. A failed check is not a clean result.
     } finally {
       setBusy(false);
     }
@@ -37,10 +39,7 @@ export default function Home() {
     <Screen tabs>
       <BrandMark compact />
       <Title>{profile?.displayName ? `Hi, ${profile.displayName}.` : 'Your checks'}</Title>
-      <Body>
-        Your method and list stay here. A check tells you whether a medicine and your birth control affect each other, and
-        what the label says that medicine can do to your body.
-      </Body>
+      <Body>You were just prescribed a medicine. Check it against your combined pill before you start it.</Body>
 
       <Pressable onPress={() => router.push('/profile')} accessibilityRole="button" accessibilityLabel="Open profile">
         <Card>
@@ -54,9 +53,10 @@ export default function Home() {
                   ? 'No other medications yet'
                   : meds.map((med) => med.displayName).join(', ')}
               </Muted>
+              <Text style={{ color: tokens.color.accent, fontWeight: '700', marginTop: 4 }}>Edit profile</Text>
             </View>
+            <Text style={{ color: tokens.color.muted, fontSize: 22, fontWeight: '600' }}>›</Text>
           </View>
-          <Text style={{ color: tokens.color.accent, fontWeight: '700', marginTop: 4 }}>Edit profile</Text>
         </Card>
       </Pressable>
 
@@ -68,7 +68,14 @@ export default function Home() {
         <Muted>None yet. Pick a method, then check a medicine you were just prescribed.</Muted>
       ) : (
         recent.map((check) => {
-          const subject = check.findings[0]?.subjectName ?? 'Check';
+          const finding = check.findings[0];
+          const subject = !finding
+            ? 'Check'
+            : finding.subjectName === methodLabel
+              ? finding.objectName
+              : finding.objectName === methodLabel
+                ? finding.subjectName
+                : finding.subjectName;
           return (
             <Pressable key={check.id} onPress={() => router.push(`/result/${check.id}`)} accessibilityRole="button">
               <Card>
@@ -82,8 +89,21 @@ export default function Home() {
       )}
       <MoreLinks />
       <Disclaimer />
-      <Pressable onPress={() => router.push('/coming')}>
-        <Muted>Coming: missed-dose reminders</Muted>
+      <Pressable
+        onPress={() => router.push('/planned')}
+        accessibilityRole="button"
+        accessibilityLabel="What comes after day one"
+        style={{
+          minHeight: 48,
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          borderBottomWidth: 1,
+          borderBottomColor: tokens.color.line
+        }}
+      >
+        <Text style={{ color: tokens.color.ink, fontSize: 14, fontWeight: '600' }}>What comes after day one</Text>
+        <Text style={{ color: tokens.color.muted, fontSize: 18 }}>›</Text>
       </Pressable>
     </Screen>
   );
