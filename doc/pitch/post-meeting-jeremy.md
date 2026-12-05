@@ -13,6 +13,8 @@ This is a record of what they said, then the order to do it in. The email at the
 - He is meeting community health center organizers through the Sandai partnership and can help from that world. He did not promise a name.
 - He wants a website and an app. He tied the website to accessibility. He did not say whether he meant disability access or simply that people can find it.
 - He wants a five-slide deck. Problem, with hard numbers. How the app answers it. Why a health center pays.
+  - The slidedeck must be sensational and full of grandeur in reference to the theme and message and tone. He said that stakeholders have to see a real serious problem being solved. Women dying without this app. This app could save lives.
+  - Need to find statistics to support this sensational grandiose slidedeck message.
 - JJ asked whether alcohol and marijuana will be in the rules. Gavin said they will.
 - The 80/20 is still unexplained. Gavin does not know what Sandai would do on marketing, grants, or building.
 
